@@ -15,7 +15,7 @@
     "prepublishOnly": "tsc"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261029.1",
+    "@cloudflare/workers-types": "^5.20261128.1",
     "@types/range-parser": "^1.2.7",
     "typescript": "^7.0.2",
     "wrangler": "^4.155.0"
