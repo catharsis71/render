@@ -1,4 +1,4 @@
-﻿import parseRange from "range-parser";
+﻿import { parse } from "range-parser";
 
 export interface Env {
   R2_BUCKET: R2Bucket;
@@ -256,15 +256,14 @@ export default {
           file = await retryAsync(env, () => env.R2_BUCKET.head(path));
           if (file === null)
             return new Response("File Not Found", { status: 404 });
-          const parsedRanges = parseRange(file.size, rangeHeader);
+          const parsedRanges = parse(file.size, rangeHeader);
           // R2 only supports 1 range at the moment, reject if there is more than one
           if (
-            parsedRanges !== -1 &&
-            parsedRanges !== -2 &&
-            parsedRanges.length === 1 &&
+            parsedRanges.code === 0 &&
+            parsedRanges.ranges.length === 1 &&
             parsedRanges.type === "bytes"
           ) {
-            let firstRange = parsedRanges[0];
+            let firstRange = parsedRanges.ranges[0];
             range =
               file.size === firstRange.end + 1
                 ? { suffix: file.size - firstRange.start }
