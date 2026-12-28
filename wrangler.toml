@@ -1,6 +1,6 @@
 name = "cracky"
 main = "src/index.ts"
-compatibility_date = "2022-05-15"
+compatibility_date = "2027-01-01"
 # Set this to false if you don't want to use the default *.workers.dev route.
 # Note that *.workers.dev routes don't support native worker-level caching: https://developers.cloudflare.com/workers/runtime-apis/cache/
 workers_dev = true
